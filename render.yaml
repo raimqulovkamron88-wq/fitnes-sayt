@@ -1,0 +1,30 @@
+# Render.com uchun avtomatik sozlama (Blueprint)
+# 1. GitHub'ga yuklang
+# 2. Render → New → Blueprint → shu repozitoriyani tanlang
+# 3. Environment variables ni to'ldiring (ADMIN_EMAIL, ADMIN_PASSWORD va h.k.)
+
+services:
+  - type: web
+    name: fitnes-sayt
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_EMAIL
+        sync: false          # Render panelida o'zingiz yozasiz
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true  # Avtomatik uzun kalit yaratadi
+      - key: CARD_NUMBER
+        sync: false
+      - key: CARD_OWNER
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      # Doimiy disk qo'shsangiz (Settings → Disks):
+      # - key: DATA_DIR
+      #   value: /var/data
